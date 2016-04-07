@@ -23,8 +23,8 @@ dom4j is an easy to use, open source library for working with XML, XPath and XSL
 * The new dom4j 1.0 release is out featuring better SAX and [Jaxen](http://jaxen.org) support, some performance tuning and numerous patches.
 * Sun's reference implementation of [JAXM](http://developer.java.sun.com/developer/earlyAccess/xml/jaxm/) (Java API for XML Messaging) is based on dom4j!
 * The new dom4j 0.9 release is out featuring full [Jaxen](http://jaxen.codehaus.org) support!
-* Toby's [Cookbook] is now online!
-* Updated the [Quick Start Guide]
+* Toby's [[Cookbook]] is now online!
+* Updated the [[Quick Start Guide]]
 
 # Features
 * designed for the Java platform with full support for the [Java Collections Framework](http://java.sun.com/products/jdk/1.2/docs/guide/collections/index.html) (Java 2 Collections)
@@ -35,13 +35,13 @@ dom4j is an easy to use, open source library for working with XML, XPath and XSL
 * support for [XML Schema Data Type](http://www.w3.org/TR/xmlschema-2/) support using Kohsuke Kawaguchi's excellent [Multi Schema Validator](http://www.sun.com/software/xml/developers/multischema/) library
 
 # Getting Started
-You can download the current release or a snapshot build via the [Download page].
+You can download the current release or a snapshot build via the [Download page](/dom4j/dom4j/releases).
 
-For a quick overview of dom4j and how to use it try the reading the [Quick Start Guide] or browsing the [FAQ] or the online [JavaDoc].
+For a quick overview of dom4j and how to use it try the reading the [[Quick Start Guide]] or browsing the [[FAQ]] or the online [[JavaDoc]].
 
-To see how dom4j compares to other XML object models you could try reading our [Comparison].
+To see how dom4j compares to other XML object models you could try reading our [[Comparison]].
         
-Contributors are welcome to join this project. Once you've browsed the [FAQ] you could try sending an email to one of the mailing lists below or check out the [project page](http://sourceforge.net/projects/dom4j/).
+Contributors are welcome to join this project. Once you've browsed the [[FAQ]] you could try sending an email to one of the mailing lists below or check out the [project page](http://sourceforge.net/projects/dom4j/).
 
 # Useful Links
 We really like XPath and if you are working with XML we highly recommend you try to experiment with it. If you need help learning XPath try the excellent [Zvon tutorial](http://www.zvon.org/xxl/XPathTutorial/General/examples.html).
