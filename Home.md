@@ -4,11 +4,11 @@ dom4j: the flexible XML framework for Java
 dom4j is an easy to use, open source library for working with XML, XPath and XSLT on the Java platform using the Java Collections Framework and with full support for DOM, SAX and JAXP.
 
 # News
-* dom4j 1.6 has been released! Take a look at the [[Changelog]] to see what has changed.
+* dom4j 1.6 has been released! Take a look at the [[Old Changelog]] to see what has changed.
 * [JetBrains](http://www.jetbrains.com/) was so kind to provide an open-source license of its famous [IntelliJ IDEA](http://www.jetbrains.com/idea/index.html) product.
 * The internal Aelfred2 parser has been removed from the dom4j codebase due to an incompatible license. You can download a version of dom4j without Aelfred2 from the downloads page.
-* A maintenance relase of dom4j is available. Click [Cchangelog]] to see what has changed in dom4j 1.5.1.
-* dom4j 1.5 is finally released! A list of changes can be found [[Changelog]].
+* A maintenance relase of dom4j is available. Click [[Old Changelog]] to see what has changed in dom4j 1.5.1.
+* dom4j 1.5 is finally released! A list of changes can be found [[Old Changelog]].
 * dom4j now has an open source license for the use of [Clover](http://www.cenqua.com/clover/)
 * [RefactorIT](http://www.refactorit.com) has added dom4j to it's list of featured open source projects. This means that all the power of RefactorIT is available for the dom4j sources.
 * The new dom4j 1.4 release is finally out featuring numerous bug fixes and patches.
