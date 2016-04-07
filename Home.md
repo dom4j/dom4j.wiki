@@ -1,3 +1,5 @@
+dom4j: the flexible XML framework for Java
+
 # Welcome to dom4j!
 dom4j is an easy to use, open source library for working with XML, XPath and XSLT on the Java platform using the Java Collections Framework and with full support for DOM, SAX and JAXP.
 
