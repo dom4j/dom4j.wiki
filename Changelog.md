@@ -1,4 +1,105 @@
-# CVS
+# 1.6.1
+# 1.6
+Date 2005-04-15
+* Added a methods to `SAXReader` allowing to specify the encoding used when reading XML sources. <action dev="maartenc" type="add" due-to="Filip Jirsak">
+* Changed the `DocumentHelper.parseText(String)` method to make sure that the XML encoding is always set (if known) on the returned `Document`, even if the used SAXParser doesn't provide a way to retrieve that encoding. <action dev="maartenc" type="update">
+* Added a `setXMLEncoding(String)` method to the `Document`  interface.<action dev="maartenc" type="add">
+* Removed a static `OutputFormat` field from `AbstractBranch`. This can cause problems if multiple threads are using the `asXML()` method simultaniously.<action dev="maartenc" type="fix" due-to="John Plaxton">
+* Fixed a whitespace problem with the pretty-print `OutputFormat`.<action dev="maartenc" type="fix" due-to="Brett Porter">
+* Fixed a bug in the `DefaultElement.setContent(List)` method that caused incorrectly resetting the parent of the nodes in the list.<action dev="maartenc" type="fix" due-to="Peter Schaefer">
+* Removed `persistence` package and sub-package.<action dev="wolfftw" type="remove">
+* Modified `SAXEventRecorder` to accomodate sax events generated when writing a `DOMDocument`.<action dev="wolfftw" type="update">
+* Fixed a problem in `AbstractDocument.asXML()` when an encoding was specified on the `Document`.<action dev="maartenc" type="fix" due-to="Pieter Valcke">
+* The `DefaultNamespace.isReadOnly()` method now returns `false`. This fixes issues with cloning this `Node`.<action dev="maartenc" type="fix">
+* Updated `DocumentFactory` to create the instance untill the first time it is needed.<action dev="maartenc" type="update" due-to="Brian Topping">
+* Fixed a bug in `Stylesheet` when an xpath expressions was used to select the nodes.<action dev="maartenc" type="fix" due-to="Brett Porter">
+* Added a `SingletonStrategy` class for managing singletons. This  allows to use different strategies for singletons, like: one instance per  VM, one instance per thread, … This change removed the usage of  `ThreadLocal`s.<action dev="ddlucas" type="add">
+
+# 1.5.2
+Date 2004-11-15
+* Removed the internal Aelfred2 parser due to incompatible license.<action dev="maartenc" type="remove">
+* Added a `SAXEventRecorder` that can replay SAX events at a later time. This provides an alternative serialization approach.<action dev="wolfftw" type="add">
+
+# 1.5.1
+date 2004-10-29
+* Fixed problem where the namespace prefix was lost using `DOMDocument`.<action dev="maartenc" type="fix" due-to="Ara Vartanian">
+* Fixed bug in `Document.asXML()` which ignored the encoding of the document.<action dev="maartenc" type="fix" due-to="David Karlsen">
+* Updated `NamespaceCache` to use `WeakReference`s to allow `Namespace` objects to be garbage collected.<action dev="maartenc" type="update">
+* Updated `JAXBReader` to allow ElementHandlers to be notified  when the specified path is encountered, without having to unmarshall  XML content.<action dev="maartenc" type="update" due-to="Wonne Keysers">
+* Fixed a bug in `XMLWriter` where a `NullPointerException` was thrown if trying to write a CData section containing `null` content.<action dev="maartenc" type="fix" due-to="Daniel Hopper">
+* Modified the internal Aelfred2 parser to no longer support the SAX2 Extensions 1.1 API. As a result, the SAX2 sources are no included with dom4j.<action dev="maartenc" type="update">
+* Added support for the XPP3 parser.<action dev="maartenc" type="add" due-to="Pelle Braendgaard">
+
+# 1.5
+Date 2004-09-03
+* Fixed bug in `XMLWriter.characters(…)` where the escapeText property of the writer was ignored.<action dev="maartenc" type="fix" due-to="Dion Gillard">
+* Fixed the `Stylesheet.removeRule(Rule)` method which didn't remove the `Rule` but added it again.<action dev="maartenc" type="fix" due-to="Peter Stibrany">
+* Fixed bug in `BackedList` causing new elements to always be added at the first position if the size of the list is 1.<action dev="maartenc" type="fix" due-to="Robert Koberg">
+* Upgraded the internal Aelfred2 parser to the latest version.<action dev="maartenc" type="update">
+* Added initial JAXB support.<action dev="maartenc" type="add" due-to="Wonne Keysers">
+* Updated the STAX classes to provide document encoding.<action dev="maartenc" type="update" due-to="Christian Niles">
+* Added `getXMLEncoding()` method to `org.dom4j.Document` which returns the encoding of the document.<action dev="maartenc" type="add">
+
+# 1.5-rc1
+Date 2004-07-04
+* Removed the `DocumentHelper.parseText(String xml, String encoding)` method that was introduced in dom4j-1.5-beta2.<action dev="maartenc" type="remove">
+* Added the GNU JAXP DOM implementation to the default list of implementations in  `DOMWriter`.<action dev="maartenc" type="update">
+* Added method to `ElementStack` and `DispatchHandler` to check if a handler is registered for a given path.<action dev="maartenc" type="update" due-to="Wonne Keysers">
+* `ElementStack` is now a public class.<action dev="maartenc" type="update" due-to="Wonne Keysers">
+* `SAXContentHandler.endElement(…)` can now throw `SAXException`.<action dev="maartenc" type="update" due-to="Wonne Keysers">
+* Added the namespace-prefix of attributes to the paths returned by `Attribute.getPath(Element context)` and  `Attribute.getUniquePath(Element context)`.<action dev="maartenc" type="fix" due-to="Aaron Bell">
+* `Element.declaredNamespaces()` now only returns the namespaces that are declared on that element. `Element.additionalNamespaces()` now only returns namespaces that are declared on that element and is not the same as the namespace of that element.<action dev="maartenc" type="fix" due-to="Marc Pellmann">
+* Escape the values of internal DTD entity declarations when serializing to XML.<action dev="maartenc" type="fix" due-to="Marc Pellmann">
+* Fixed bug in `AbstractElement` causing `Node.getPath(Element context)` to return an absolute path, even if a the current element was the same as the context element. The relative path "." is now returned.<action dev="maartenc" type="fix" due-to="Rob Grzywinski">
+* Added method to `Element` to retrieve all `Namespaces` for a given URI.<action dev="maartenc" type="add" due-to="Thomas Diesler">
+* Fixed bug in `DOMReader` causing namespace declarations to get lost in some situations.<action dev="maartenc" type="fix" due-to="Thomas Diesler">
+* Added a `booleanValueOf(Object node)` method to `XPath`.<action dev="maartenc" type="add" due-to="Ben Scarlet">
+* Fixed bug in `BeanElement` which prevented proper execution of the bean samples.<action dev="maartenc" type="fix" due-to="Wonne Keysers">
+* `STAXEventWriter` now uses `XMLEventConsumer` instead of `XMLEventWriter`.<action dev="maartenc" type="update" due-to="Christian Niles">
+* Fixed bug in `SAXReader` that caused problems parsing files in OSX.<action dev="maartenc" type="fix" due-to="Paul Libbrecht">
+* Fixed bug in `XMLWriter` that caused whitespace to be added between successive  calls of the `characters(…)` method. This is used particularly frequent in Apache Jelly.<action dev="maartenc" type="fix" due-to="Paul Libbrecht">
+* Improved performance of `NamespaceCache` in multithreaded environments.<action dev="maartenc" type="update" due-to="Brett Finnell">
+
+# 1.5-beta-2
+Date 2004-05-12                                              
+* Added flag to `OutputFormat` that supresses newline after XML declaration.<action dev="wolfftw" type="add">
+* Upgraded dependencies to their latest version on ibiblio.<action dev="maartenc" type="update">
+* Added method to `DocumentHelper` that allows user to specify encoding when parsing an xml `String`.<action dev="maartenc" type="add" due-to="Todd Wolff">
+* Fixed a ClassCastException bug in `BeanElement`.<action dev="maartenc" type="fix">
+* Fixed a bug in `SAXContentHandler` which caused a `NullPointerException` in some situations.<action dev="maartenc" type="fix">
+* Fixed bug which prevented an element's namespace prefix from being registered for use in xpath expressions.<action dev="maartenc" type="fix" due-to="Todd Wolff">
+* Fixed bug in `XMLWriter` that caused duplication of the default namespace declaration.<action dev="maartenc" type="fix" due-to="Todd Wolff">
+* Added a bunch of patches to make the dom4j DOM classes more DOM compliant.<action dev="maartenc" type="fix" due-to="Curt Arnold">
+* Fixed bug in `DispatchHandler` which made the handler not reusable.<action dev="maartenc" type="update" due-to="Ricardo Leon">
+* Fixed bug in `SAXContentHandler` that caused incorrect CDATA section parsing.<action dev="maartenc" type="fix" due-to="Todd Wolff">
+* Fixed bug in `SAXContentHandler` that caused incorrect entity handling.<action dev="maartenc" type="fix">
+* Fixed bug in `XMLWriter` causing padding to be disabled, even if enabled in the specified outputformat.<action dev="maartenc" type="fix" due-to="Bo Gundersen">
+* Added initial support for STaX streams.<action dev="maartenc" type="add" due-to="Christian Niles">
+
+# 1.5-beta-1
+Date 2004-03-25
+* Fixed encoding bug in `Document.asXML()` and `DocumentHelper.parseText()`.<action dev="maartenc" type="fix">
+* Fixed bug in `SAXReader` that caused problems resolving relative URIs when parsing `java.io.File` Objects.<action dev="maartenc" type="fix" due-to="Kohsuke Kawaguchi">
+* The iterators returned by the `Element.elementIterator(…)` methods now support `remove()`.<action dev="maartenc" type="update">
+* `DOMWriter` writes now DOM Level 2 attributes and elements.<action dev="maartenc" type="update" due-to="Geert Dendoncker and Joury Gokel">
+* Use latest implementation of the Aelfred parser.<action dev="maartenc" type="update">
+* Fixed some problems with internal/external DTD declarations.<action dev="maartenc" type="fix" due-to="Bryan Thompson">
+* Upgraded to Jaxen 1.1 beta 2.<action dev="maartenc" type="update">
+* Ignore attribute order when comparing elements in `NodeComparator`.<action dev="maartenc" type="update">
+* Fixed bug in `XMLWriter` where namespace declarations were duplicated.<action dev="maartenc" type="update">
+* Fixed bug in parsing a `ProcessingInstruction`.<action dev="maartenc" type="fix" due-to="Vladimir Kralik">
+* Added support for `Stylesheet` modes.<action dev="maartenc" type="fix" due-to="Mark Diggory">
+* Don't escape &quot; and &apos; characters in attribute values if it's not necessary.<action dev="maartenc" type="update" due-to="Christian Niles">
+* Fixed some `DOMNodeHelper` issues.<action dev="maartenc" type="fix" due-to="Henner Kollmann">
+* Fixed some datatype issues.<action dev="maartenc" type="fix" due-to="Thomas Draier">
+* Fixed an bug where the EntityResolver was not set on the XMLReader.<action dev="maartenc" type="fix">
+* Fixed multithreaded access on `DefaultElement`.<action dev="slehmann" type="fix">
+* Fixed problem parsing XML Files.<action dev="maartenc" type="fix" due-to="Geoffrey Vlassaks">
+* Added xml:space attribute support based on XML Specification 1.0.<action dev="ddlucas" type="update">
+* Maven build of dom4j is now nearly complete. Maven is now used for the website generation.<action dev="maartenc" type="update">
+* Fixed some bugs in BackedList.<action dev="maartenc" type="fix" due-to="Alessandro Vernet">
+   
+# 1.5 CVS
 * Fixed bug in `BeanElement` which prevented proper execution of the bean samples (contributed by Wonne Keysers).
 * `STAXEventWriter` now uses `XMLEventConsumer` instead of `XMLEventWriter` (contributed by Christian Niles).
 * Fixed bug in `SAXReader` that caused problems parsing files in OSX (reported by Paul Libbrecht). 
