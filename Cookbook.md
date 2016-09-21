@@ -28,26 +28,26 @@ You can easily manipulate and navigate through that model.
 The following example shows how you can
 read your data using dom4j API.
 
-  import java.io.File;
-  import org.dom4j.Document;
-  import org.dom4j.DocumentException;
-  import org.dom4j.io.SAXReader;
-  
-  public class DeployFileLoaderSample {
-  
-    /** dom4j object model representation of a xml document. Note: We use the interface(!) not its implementation */
-    private Document doc;
-  
-    /**
-     * Loads a document from a file.
-     *
-     * @throw a org.dom4j.DocumentException occurs whenever the buildprocess fails.
-     */
-    public void parseWithSAX(File aFile) throws DocumentException {
-      SAXReader xmlReader = new SAXReader();
-      this.doc = xmlReader.read(aFile);
+    import java.io.File;
+    import org.dom4j.Document;
+    import org.dom4j.DocumentException;
+    import org.dom4j.io.SAXReader;
+    
+    public class DeployFileLoaderSample {
+    
+      /** dom4j object model representation of a xml document. Note: We use the interface(!) not its implementation */
+      private Document doc;
+    
+      /**
+       * Loads a document from a file.
+       *
+       * @throw a org.dom4j.DocumentException occurs whenever the buildprocess fails.
+       */
+      public void parseWithSAX(File aFile) throws DocumentException {
+        SAXReader xmlReader = new SAXReader();
+        this.doc = xmlReader.read(aFile);
+      }
     }
-  }
 
 The above example code should clarify the use of `org.dom4j.io.SAXReader` to
 build a complete dom4j tree from a given file.
@@ -64,42 +64,39 @@ is overloaded so that you able to pass different kind of object that represents 
 
 Lets add more more flexibility to our `DeployFileLoaderSample` by adding new methods.
 
-  import java.io.File;
+    import java.io.File;
   
-  import org.dom4j.Document;
-  import org.dom4j.DocumentException;
-  import org.dom4j.io.SAXReader;
+    import org.dom4j.Document;
+    import org.dom4j.DocumentException;
+    import org.dom4j.io.SAXReader;
   
-  public class DeployFileLoaderSample {
+    public class DeployFileLoaderSample {
   
-    /** dom4j object model representation of a xml document. Note: We use the interface(!) not its implementation */
-    private Document doc;
-  
-    /**
-     * Loads a document from a file.
-     *
-     * @param aFile the data source
-     * @throw a org.dom4j.DocumentExcepiton occurs on parsing failure.
-     */
-    public void parseWithSAX(File aFile) throws DocumentException {
-      SAXReader xmlReader = new SAXReader();
-      this.doc = xmlReader.read(aFile);
+      /** dom4j object model representation of a xml document. Note: We use the interface(!) not its implementation */
+      private Document doc;
+    
+      /**
+       * Loads a document from a file.
+       *
+       * @param aFile the data source
+       * @throw a org.dom4j.DocumentExcepiton occurs on parsing failure.
+       */
+      public void parseWithSAX(File aFile) throws DocumentException {
+        SAXReader xmlReader = new SAXReader();
+        this.doc = xmlReader.read(aFile);
+      }
+    
+      /**
+       * Loads a document from a file.
+       *
+       * @param aURL the data source
+       * @throw a org.dom4j.DocumentExcepiton occurs on parsing failure.
+       */
+      public void parseWithSAX(URL aURL) throws DocumentException {
+        SAXReader xmlReader = new SAXReader();
+        this.doc = xmlReader.read(aURL);
+      }
     }
-  
-    /**
-     * Loads a document from a file.
-     *
-     * @param aURL the data source
-     * @throw a org.dom4j.DocumentExcepiton occurs on parsing failure.
-     */
-    public void parseWithSAX(URL aURL) throws DocumentException {
-      SAXReader xmlReader = new SAXReader();
-      this.doc = xmlReader.read(aURL);
-    }
-  
-  
-  }
-
 
 ## Integrating with other XML APIs
 
@@ -118,20 +115,20 @@ with dom4j or if you just needs some of <acronym>DOM</acronym>'s
 behavior and want to save memory resources by transforming it in a dom4j Model.
 You are able to transform a DOM Document, a <acronym>DOM</acronym> node branch and a single element.
 
-  import org.sax.Document;
+    import org.sax.Document;
+    
+    import org.dom4j.Document;
+    import org.dom4j.DocumentException;
+    import org.dom4j.io.DOMReader;
+    
+    public class DOMIntegratorSample {
   
-  import org.dom4j.Document;
-  import org.dom4j.DocumentException;
-  import org.dom4j.io.DOMReader;
-  
-  public class DOMIntegratorSample {
-  
-    /** converts a W3C DOM document into a dom4j document */
-    public Document buildDocment(org.w3c.dom.Document domDocument) {
-      DOMReader xmlReader = new DOMReader();
-      return xmlReader.read(domDocument);
+      /** converts a W3C DOM document into a dom4j document */
+      public Document buildDocment(org.w3c.dom.Document domDocument) {
+        DOMReader xmlReader = new DOMReader();
+        return xmlReader.read(domDocument);
+      }
     }
-  }
 
 ## The secret of DocumentFactory
 
@@ -142,21 +139,20 @@ types, elements, attributes, unparsed character data (CDATA), a namespace, an <a
 some other useful instances. This makes the `DocumentFactory` a central class whenever you have to create
 one of these instances by yourself.
 
-  import org.dom4j.DocumentFactory;
-  import org.dom4j.Document;
-  import org.dom4j.Element;
+    import org.dom4j.DocumentFactory;
+    import org.dom4j.Document;
+    import org.dom4j.Element;
   
-  public class DeployFileCreator {
+    public class DeployFileCreator {
   
-    private DocumentFactory factory = DocumentFactory.getInstance();
-    private Document doc;
-  
-    public void generateDoc(String aRootElement) {
-      doc = DocumentFactory.getInstance().createDocument();
-      Element root = doc.addElement(aRootElement);
+      private DocumentFactory factory = DocumentFactory.getInstance();
+      private Document doc;
+    
+      public void generateDoc(String aRootElement) {
+        doc = DocumentFactory.getInstance().createDocument();
+        Element root = doc.addElement(aRootElement);
+      }
     }
-  
-  }
 
 The listing shows how to generate a new Document from scratch.
 The method `generateDoc(String aRootElement)` takes a String parameter.
@@ -170,53 +166,52 @@ call <emphasis>createAttribute()</emphasis>.
 If your class often calls `DocumentFactory` or uses a different DocumentFactory instance
 you could add it as a member variable and initiate it via <emphasis>getInstance</emphasis> in your constructor.
 
-  import org.dom4j.DocumentFactory;
-  import org.dom4j.Document;
-  import org.dom4j.Element;
+    import org.dom4j.DocumentFactory;
+    import org.dom4j.Document;
+    import org.dom4j.Element;
   
-  public class GranuatedDeployFileCreator {
+    public class GranuatedDeployFileCreator {
   
-   private DocumentFactory factory;
-   private Document doc;
+      private DocumentFactory factory;
+      private Document doc;
   
-   public GranuatedDeployFileCreator() {
-     this.factory = DocumentFactory.getInstance();
-   }
+      public GranuatedDeployFileCreator() {
+        this.factory = DocumentFactory.getInstance();
+      }
   
-   public void generateDoc(String aRootElement) {
-      doc = factory.createDocument();
-      Element root = doc.addElement(aRootElement);
-   }
-  
-  }
+      public void generateDoc(String aRootElement) {
+        doc = factory.createDocument();
+        Element root = doc.addElement(aRootElement);
+      }
+    }
 
 The `Document` and `Element`
 interfaces have a number of helper methods for creating an XML document programmatically
 in a simple way.
 
-  import org.dom4j.Document;
-  import org.dom4j.DocumentHelper;
-  import org.dom4j.Element;
+    import org.dom4j.Document;
+    import org.dom4j.DocumentHelper;
+    import org.dom4j.Element;
   
-  public class Foo {
+    public class Foo {
   
-    public Document createDocument() {
-      Document document = DocumentHelper.createDocument();
-      Element root = document.addElement( "root" );
+      public Document createDocument() {
+        Document document = DocumentHelper.createDocument();
+        Element root = document.addElement( "root" );
   
-      Element author2 = root.addElement( "author" )
-        .addAttribute( "name", "Toby" )
-        .addAttribute( "location", "Germany" )
-        .addText( "Tobias Rademacher" );
+        Element author2 = root.addElement( "author" )
+          .addAttribute( "name", "Toby" )
+          .addAttribute( "location", "Germany" )
+          .addText( "Tobias Rademacher" );
   
-      Element author1 = root.addElement( "author" )
-        .addAttribute( "name", "James" )
-        .addAttribute( "location", "UK" )
-        .addText( "James Strachan" );
+        Element author1 = root.addElement( "author" )
+          .addAttribute( "name", "James" )
+          .addAttribute( "location", "UK" )
+          .addText( "James Strachan" );
   
-      return document;
+        return document;
+      }
     }
-  }
 
 As mentioned earlier dom4j is an interface based API.
 This means that DocumentFactory and the reader classes in the org.dom4j.io package always use the org.dom4j interfaces
@@ -247,25 +242,24 @@ This can be configured with the overloaded constructor or via the
 `setOutputStream()` or `setReader()` methods.
 Let's have a look at a example.
 
-  import java.io.OutputStream;
+    import java.io.OutputStream;
   
-  import org.dom4j.Document;
-  import org.dom4j.io.XMLWriter;
-  import org.dom4j.io.OutputFormat;
+    import org.dom4j.Document;
+    import org.dom4j.io.XMLWriter;
+    import org.dom4j.io.OutputFormat;
   
-  public class DeployFileCreator {
+    public class DeployFileCreator {
   
-   private Document doc;
+      private Document doc;
   
-   public void serializetoXML(OutputStream out, String aEncodingScheme) throws Exception {
-     OutputFormat outformat = OutputFormat.createPrettyPrint();
-     outformat.setEncoding(aEncodingScheme);
-     XMLWriter writer = new XMLWriter(out, outformat);
-     writer.write(this.doc);
-     writer.flush();
-   }
-  
-  }
+      public void serializetoXML(OutputStream out, String aEncodingScheme) throws Exception {
+        OutputFormat outformat = OutputFormat.createPrettyPrint();
+        outformat.setEncoding(aEncodingScheme);
+        XMLWriter writer = new XMLWriter(out, outformat);
+        writer.write(this.doc);
+        writer.flush();
+      }
+    }
 
 We use the `XMLWriter` constructor  to pass
 `OutputStream` along with the required character encoding.
@@ -285,26 +279,24 @@ suppress output of XML declaration, change line ending and so on.
 There is also a helper method `OutputFormat.createPrettyPrint()` which
 creates a default pretty-printing format that you can further customize if you wish.
 
-  import java.io.OutputStream;
+    import java.io.OutputStream;
   
-  import org.dom4j.Document;
-  import org.dom4j.io.XMLWriter;
-  import org.dom4j.io.OutputFormat;
+    import org.dom4j.Document;
+    import org.dom4j.io.XMLWriter;
+    import org.dom4j.io.OutputFormat;
   
-  public class DeployFileCreator {
+    public class DeployFileCreator {
   
-   private Document doc;
+      private Document doc;
   
-    public void serializetoXML(OutputStream out, String aEncodingScheme) throws Exception {
-     OutputFormat outformat = OutputFormat.createPrettyPrint();
-     outformat.setEncoding(aEncodingScheme);
-     XMLWriter writer = new XMLWriter(out, outformat);
-     writer.write(this.doc);
-     writer.flush();
-   }
-  
-  
-  }
+      public void serializetoXML(OutputStream out, String aEncodingScheme) throws Exception {
+        OutputFormat outformat = OutputFormat.createPrettyPrint();
+        outformat.setEncoding(aEncodingScheme);
+        XMLWriter writer = new XMLWriter(out, outformat);
+        writer.write(this.doc);
+        writer.flush();
+      }
+    }
 
 An interesting feature of `OutputFormat` is the ability to set
 character encoding. It is a good idiom to use this mechansim for setting the encoding
@@ -313,36 +305,35 @@ as to output XML declaration.
 
 The `close()` method closes the underlying `Writer`.
 
-  import java.io.OutputStream;
+    import java.io.OutputStream;
   
-  import org.dom4j.Document;
-  import org.dom4j.io.XMLWriter;
-  import org.dom4j.io.OutputFormat;
+    import org.dom4j.Document;
+    import org.dom4j.io.XMLWriter;
+    import org.dom4j.io.OutputFormat;
   
-  public class DeployFileCreator {
+    public class DeployFileCreator {
   
-   private Document doc;
-   private OutputFormat outFormat;
+      private Document doc;
+      private OutputFormat outFormat;
   
-   public DeployFileCreator() {
-     this.outFormat = OuputFormat.getPrettyPrinting();
-   }
+      public DeployFileCreator() {
+        this.outFormat = OuputFormat.getPrettyPrinting();
+      }
   
-   public DeployFileCreator(OutputFormat outFormat) {
-     this.outFormat = outFormat;
-   }
+      public DeployFileCreator(OutputFormat outFormat) {
+        this.outFormat = outFormat;
+      }
   
-   public void writeAsXML(OutputStream out) throws Exception {
-     XMLWriter writer = new XMLWriter(outFormat, this.outFormat);
-     writer.write(this.doc);
-   }
+      public void writeAsXML(OutputStream out) throws Exception {
+        XMLWriter writer = new XMLWriter(outFormat, this.outFormat);
+        writer.write(this.doc);
+      }
   
-   public void writeAsXML(OutputStream out, String encoding) throws Exception {
-     this.outFormat.setEncoding(encoding);
-     this.writeAsXML(out);
-   }
-  
-  }
+      public void writeAsXML(OutputStream out, String encoding) throws Exception {
+        this.outFormat.setEncoding(encoding);
+        this.writeAsXML(out);
+      }
+    }
 
 The serialization methods in our little example  set encoding using `OutputFormat`.
 The default encoding if none is specifed is <acronym>UTF-8</acronym>.
@@ -358,32 +349,31 @@ and formats it to a stream as <acronym>HTML</acronym>. This formatter is similar
 format as in <acronym>XML</acronym> and also supports many HTML element which have no corresponding close tag
 such as for &lt;BR&gt; and &lt;P&gt;
 
-  import java.io.OutputStream;
+    import java.io.OutputStream;
   
-  import org.dom4j.Document;
-  import org.dom4j.io.HTMLWriter;
-  import org.dom4j.io.OutputFormat;
+    import org.dom4j.Document;
+    import org.dom4j.io.HTMLWriter;
+    import org.dom4j.io.OutputFormat;
   
-  public class DeployFileCreator {
+    public class DeployFileCreator {
   
-   private Document doc;
-   private OutputFormat outFormat;
+      private Document doc;
+      private OutputFormat outFormat;
   
-   public DeployFileCreator() {
-     this.outFormat = OuputFormat.getPrettyPrinting();
-   }
+      public DeployFileCreator() {
+        this.outFormat = OuputFormat.getPrettyPrinting();
+      }
   
-   public DeployFileCreator(OutputFormat outFormat) {
-     this.outFormat = outFormat;
-   }
+      public DeployFileCreator(OutputFormat outFormat) {
+        this.outFormat = outFormat;
+      }
   
-   public void writeAsHTML(OutputStream out) throws Exception {
-     HTMLWriter writer = new HTMLWriter(outFormat, this.outFormat);
-     writer.write(this.doc);
-     writer.flush();
-   }
-  
-  }
+      public void writeAsHTML(OutputStream out) throws Exception {
+        HTMLWriter writer = new HTMLWriter(outFormat, this.outFormat);
+        writer.write(this.doc);
+        writer.flush();
+      }  
+    }
 
 ## Building a DOM tree
 
@@ -393,41 +383,41 @@ dom4j is very convenient for integration with older <acronym>XML</acronym>
 <acronym>API</acronym>'s like <acronym>DOM</acronym> or <acronym>SAX</acronym>
 (see <anchor id="dom4j2SAX">Generating SAX Events</anchor>). Let's move to an example:
 
-  import org.w3c.dom.Document;
-  
-  import org.dom4j.Document;
-  import org.dom4j.io.DOMWriter;
-  
-  public class DeployFileLoaderSample {
-  
-    private org.dom4j.Document doc;
-  
-    public org.w3c.dom.Document transformtoDOM() {
-      DOMWriter writer = new DOMWriter();
-      return writer.write(this.doc);
+    import org.w3c.dom.Document;
+
+    import org.dom4j.Document;
+    import org.dom4j.io.DOMWriter;
+
+    public class DeployFileLoaderSample {
+
+      private org.dom4j.Document doc;
+
+      public org.w3c.dom.Document transformtoDOM() {
+        DOMWriter writer = new DOMWriter();
+        return writer.write(this.doc);
+      }
     }
-  }
   
 ## Generating SAX Events
 
 If you want to output a document as sax events in order to integrate with some existing SAX
 code, you can use the `org.dom4j.SAXWriter` class.
 
-  import org.xml.ConentHandler;
-  
-  import org.dom4j.Document;
-  import org.dom4j.io.SAXWriter;
-  
-  public class DeployFileLoaderSample {
-  
-    private org.dom4j.Document doc;
-  
-    public void transformtoSAX(ContentHandler ctxHandler) {
-       SAXWriter writer = new SAXWriter();
-       writer.setContentHandler(ctxHandler);
-       writer.write(doc);
+    import org.xml.ContentHandler;
+    
+    import org.dom4j.Document;
+    import org.dom4j.io.SAXWriter;
+    
+    public class DeployFileLoaderSample {
+    
+      private org.dom4j.Document doc;
+    
+      public void transformtoSAX(ContentHandler ctxHandler) {
+         SAXWriter writer = new SAXWriter();
+         writer.setContentHandler(ctxHandler);
+         writer.write(doc);
+      }
     }
-  }
 
 As you can see using `SAXWriter` is fairly easy.
 You can also pass `org.dom.Element` so
@@ -451,48 +441,48 @@ Both classes are part of the Collection API and used
 to visit elements of a collection.
 Here is an example of using Iterator:
 
-  import java.util.Iterator;
-  
-  import org.dom4j.Document;
-  import org.dom4j.Element;
-  
-  public class DeployFileLoaderSample {
-  
-    private org.dom4j.Document doc;
-    private org.dom4j.Element root;
-  
-    public void iterateRootChildren() {
-      root = this.doc.getRootElement();
-      Iterator elementIterator = root.elementIterator();
-      while(elementIterator.hasNext()){
-        Element elmeent = (Element)elementIterator.next();
-        System.out.println(element.getName());
+    import java.util.Iterator;
+    
+    import org.dom4j.Document;
+    import org.dom4j.Element;
+    
+    public class DeployFileLoaderSample {
+    
+      private org.dom4j.Document doc;
+      private org.dom4j.Element root;
+    
+      public void iterateRootChildren() {
+        root = this.doc.getRootElement();
+        Iterator elementIterator = root.elementIterator();
+        while(elementIterator.hasNext()){
+          Element elmeent = (Element)elementIterator.next();
+          System.out.println(element.getName());
+        }
       }
     }
-  }
 
 The above example might be a little bit confusing if you are not familiar with the Collections API.
 Casting is necessary when you want to access the object. In JDK 1.5 Java Generics solve this problem .
 
-  import java.util.Iterator;
-  
-  import org.dom4j.Document;
-  import org.dom4j.Element;
-  
-  public class DeployFileLoaderSample {
-  
-    private org.dom4j.Document doc;
-    private org.dom4j.Element root;
-  
-    public void iterateRootChildren(String aFilterElementName) {
-      root = this.doc.getRootElement();
-      Iterator elementIterator = root.elementIterator(aFilterElementName);
-      while(elementIterator.hasNext()){
-        Element elmeent = (Element)elementIterator.next();
-        System.out.println(element.getName());
+    import java.util.Iterator;
+    
+    import org.dom4j.Document;
+    import org.dom4j.Element;
+    
+    public class DeployFileLoaderSample {
+    
+      private org.dom4j.Document doc;
+      private org.dom4j.Element root;
+    
+      public void iterateRootChildren(String aFilterElementName) {
+        root = this.doc.getRootElement();
+        Iterator elementIterator = root.elementIterator(aFilterElementName);
+        while(elementIterator.hasNext()){
+          Element elmeent = (Element)elementIterator.next();
+          System.out.println(element.getName());
+        }
       }
     }
-  }
 
 Now the the method iterates on such Elements that have the <emphasis>same name</emphasis> as the parameterized String only. This can be used as a kind of
 filter applied on top of Collection API's Iterator.
@@ -503,21 +493,21 @@ Sometimes if you need to walk a large tree very quickly, creating an `java.io.It
 instance to loop through each `Element`'s children can be too expensive.
 To help this situation, dom4j provides a fast index based looping as follows.
 
-  public void treeWalk(Document document) {
-    treeWalk( document.getRootElement() );
-  }
-  
-  public void treeWalk(Element element) {
-    for ( int i = 0, size = element.nodeCount(); i &lt; size; i++ ) {
-      Node node = element.node(i);
-      if ( node instanceof Element ) {
-        treeWalk( (Element) node );
-      }
-      else {
-        // do something....
+    public void treeWalk(Document document) {
+      treeWalk( document.getRootElement() );
+    }
+    
+    public void treeWalk(Element element) {
+      for ( int i = 0, size = element.nodeCount(); i &lt; size; i++ ) {
+        Node node = element.node(i);
+        if ( node instanceof Element ) {
+          treeWalk( (Element) node );
+        }
+        else {
+          // do something....
+        }
       }
     }
-  }
 
 ## Using a backed List
 
@@ -526,27 +516,27 @@ using a backed `List` so the modifications to the
 `List` are reflected back into the `Element`.
 All of the methods on `List` can be used.
 
-  import java.util.List;
-  
-  import org.dom4j.Document;
-  import org.dom4j.Element;
-  
-  public class DeployFileLoaderSample {
-  
-    private org.dom4j.Document doc;
-  
-    public void iterateRootChildren() {
-      Element root = doc.getRootElement();
-  
-      List elements = root.elements;
-  
-      // we have access to the size() and other List methods
-      if ( elements.size() > 4 ) {
-        // now lets remove a range of elements
-        elements.subList( 3, 4 ).clear();
+    import java.util.List;
+    
+    import org.dom4j.Document;
+    import org.dom4j.Element;
+    
+    public class DeployFileLoaderSample {
+    
+      private org.dom4j.Document doc;
+    
+      public void iterateRootChildren() {
+        Element root = doc.getRootElement();
+    
+        List elements = root.elements;
+    
+        // we have access to the size() and other List methods
+        if ( elements.size() > 4 ) {
+          // now lets remove a range of elements
+          elements.subList( 3, 4 ).clear();
+        }
       }
     }
-  }
 
 ## Using XPath
 
@@ -555,47 +545,45 @@ You can use it to retrieve nodes from any location as well as evaluating complex
 A good XPath reference can be found in Michael Kay's XSLT book <citation>XSLTReference</citation>
 along with the <citation>Zvon</citation> Zvon tutorial.
 
-  import java.util.Iterator;
-  
-  import org.dom4j.Documet;
-  import org.dom4j.DocumentHelper;
-  import org.dom4j.Element;
-  import org.dom4j.XPath;
-  
-  public class DeployFileLoaderSample {
-  
-    private org.dom4j.Document doc;
-    private org.dom4j.Element root;
-  
-    public void browseRootChildren() {
-  
-      /* 
-        Let's look how many "James" are in our XML Document an iterate them  
-        ( Yes, there are three James in this project ;) )
-      */
+    import java.util.Iterator;
+    
+    import org.dom4j.Documet;
+    import org.dom4j.DocumentHelper;
+    import org.dom4j.Element;
+    import org.dom4j.XPath;
+    
+    public class DeployFileLoaderSample {
+    
+      private org.dom4j.Document doc;
+      private org.dom4j.Element root;
+    
+      public void browseRootChildren() {
+    
+        /* 
+          Let's look how many "James" are in our XML Document an iterate them  
+          ( Yes, there are three James in this project ;) )
+        */
+          
+        XPath xpathSelector = DocumentHelper.createXPath("/people/person[@name='James']");
+        List results = xpathSelector.selectNodes(doc);
+        for ( Iterator iter = result.iterator(); iter.hasNext(); ) {
+          Element element = (Element) iter.next();
+          System.out.println(element.getName();
+        }
+    
+        // select all children of address element having person element with attribute and value "Toby" as parent
+        String address = doc.valueOf( "//person[@name='Toby']/address" );
+    
+        // Bob's hobby
+        String hobby = doc.valueOf( "//person[@name='Bob']/hobby/@name" );
+    
+        // the second person living in UK
+        String name = doc.value( "/people[@country='UK']/person[2]" );
         
-      XPath xpathSelector = DocumentHelper.createXPath("/people/person[@name='James']");
-      List results = xpathSelector.selectNodes(doc);
-      for ( Iterator iter = result.iterator(); iter.hasNext(); ) {
-        Element element = (Element) iter.next();
-        System.out.println(element.getName();
+        // select people elements which have location attriute with the value "London"
+        Number count = doc.numberValueOf( "//people[@location='London']" );
       }
-  
-      // select all children of address element having person element with attribute and value "Toby" as parent
-      String address = doc.valueOf( "//person[@name='Toby']/address" );
-  
-      // Bob's hobby
-      String hobby = doc.valueOf( "//person[@name='Bob']/hobby/@name" );
-  
-      // the second person living in UK
-      String name = doc.value( "/people[@country='UK']/person[2]" );
-      
-      // select people elements which have location attriute with the value "London"
-      Number count = doc.numberValueOf( "//people[@location='London']" );
-     
     }
-  
-  }
 
 As selectNodes returns a List we can apply `Iterator`
 or any other operation avalilable on `java.util.List`.
@@ -614,28 +602,28 @@ offers a powerful and elegant way of navigation.
 This document doesn't explain Vistor Pattern in depth,
 <citation>GoF98</citation> covers more information.
 
-  import java.util.Iterator;
-  
-  import org.dom4j.Visitor;
-  import org.dom4j.VisitorSupport;
-  import org.dom4j.Document;
-  import org.dom4j.Element;
-  
-  public class VisitorSample {
-  
-    public void demo(Document doc) {
-  
-      Visitor visitor = new VisitorSupport() {
-        public void visit(Element element) {
-          System.out.println(
-            "Entity name: " + element.getName()  + "text " + element.getText();
-          );
-        }
-      };
-  
-      doc.accept( visitor );
+    import java.util.Iterator;
+    
+    import org.dom4j.Visitor;
+    import org.dom4j.VisitorSupport;
+    import org.dom4j.Document;
+    import org.dom4j.Element;
+    
+    public class VisitorSample {
+    
+      public void demo(Document doc) {
+    
+        Visitor visitor = new VisitorSupport() {
+          public void visit(Element element) {
+            System.out.println(
+              "Entity name: " + element.getName()  + "text " + element.getText();
+            );
+          }
+        };
+    
+        doc.accept( visitor );
+      }
     }
-  }
 
 As you can see we used anonymous inner class to override the
 `VisitorSupport` callback adapter method
@@ -656,13 +644,13 @@ An empty `Document` should be created via `org.dom4j.DocumentFactory`.
 
 `org.dom4j.Element` is a powerful interface providing many methods for manipulating Element.
 
-  public void changeElementName(String aName) {
-    this.element.setName(aName);
-  }
-  
-  public void changeElementText(String aText) {
-    this.element.setText(aText);
-  }
+    public void changeElementName(String aName) {
+      this.element.setName(aName);
+    }
+    
+    public void changeElementText(String aText) {
+      this.element.setText(aText);
+    }
 
 ## Qualified Names
 
@@ -670,43 +658,43 @@ An XML Element should have a qualified name. Normally qualified name consists no
 local name. It's recommended to use `org.dom4j.DocumentFactory` to create Qualified
 Names that are provided by `org.dom4j.QName` instances.
 
-  import org.dom4j.Element;
-  import org.dom4j.Document;
-  import org.dom4j.DocumentFactory;
-  import org.dom4j.QName;
-  
-  public class DeployFileCreator {
-  
-   protected Document deployDoc;
-   protected Element root;
-  
-   public void DeployFileCreator()
-   {
-     QName rootName = DocumentFactory.getInstance().createQName("preferences", "", "http://java.sun.com/dtd/preferences.dtd");
-     this.root = DocumentFactory.getInstance().createElement(rootName);
-     this.deployDoc = DocumentFactory.getInstance().createDocument(this.root);
-   }
-  }
+    import org.dom4j.Element;
+    import org.dom4j.Document;
+    import org.dom4j.DocumentFactory;
+    import org.dom4j.QName;
+    
+    public class DeployFileCreator {
+    
+     protected Document deployDoc;
+     protected Element root;
+    
+     public void DeployFileCreator()
+     {
+       QName rootName = DocumentFactory.getInstance().createQName("preferences", "", "http://java.sun.com/dtd/preferences.dtd");
+       this.root = DocumentFactory.getInstance().createElement(rootName);
+       this.deployDoc = DocumentFactory.getInstance().createDocument(this.root);
+     }
+    }
 
 ## Inserting elements
 
 Sometimes it's necessary to insert an element in a existing XML Tree. This is easy to do using dom4j Collection API.
 
-  public void insertElementAt(Element newElement, int index) {
-    Element parent = this.element.getParent();
-    List list = parent.content();
-    list.add(index, newElement);
-  }
-  
-  public void testInsertElementAt() {
-  
-  //insert an clone of current element after the current element
-    Element newElement = this.element.clone();
-    this.insertElementAt(newElement, this.root.indexOf(this.element)+1);
-  
-  // insert an clone of current element before the current element
-    this.insertElementAt(newElement, this.root.indexOf(this.element));
-  }
+    public void insertElementAt(Element newElement, int index) {
+      Element parent = this.element.getParent();
+      List list = parent.content();
+      list.add(index, newElement);
+    }
+    
+    public void testInsertElementAt() {
+    
+    //insert an clone of current element after the current element
+      Element newElement = this.element.clone();
+      this.insertElementAt(newElement, this.root.indexOf(this.element)+1);
+    
+    // insert an clone of current element before the current element
+      this.insertElementAt(newElement, this.root.indexOf(this.element));
+    }
 
 ## Cloning - How many sheep do you need?
 
@@ -715,28 +703,28 @@ implement interface `Cloneable`. By default clone() method performs shallow copy
 because shallow copies would not make sense in context of an XML object model. This means that cloning can take a while because the complete tree branch or event the document
 will be cloned. Now have a short look <emphasis>how</emphasis> dom4j cloning mechanism is used.
 
-  import org.dom4j.Document;
-  import org.dom4j.Element;
-  
-  public class DeployFileCreator {
-  
-  
-   private Element cloneElement(String name) {
-    return this.root.element(name).clone();
-   }
-  
-   private Element cloneDetachElement(String name) {
-     return this.root.createCopy(name);
-   }
-  
-   public class TestElement extends junit.framework.TestCase {
-  
-     public void testCloning() throws junit.framwork.AssertionFailedException {
-       assert("Test cloning with clone() failed!", this.creator.cloneElement("Key") != null);
-       assert("Test cloning with createCopy() failed!", this.creator.cloneDetachElement() != null);
+    import org.dom4j.Document;
+    import org.dom4j.Element;
+    
+    public class DeployFileCreator {
+    
+    
+     private Element cloneElement(String name) {
+      return this.root.element(name).clone();
      }
-   }
-  }
+    
+     private Element cloneDetachElement(String name) {
+       return this.root.createCopy(name);
+     }
+    
+     public class TestElement extends junit.framework.TestCase {
+    
+       public void testCloning() throws junit.framwork.AssertionFailedException {
+         assert("Test cloning with clone() failed!", this.creator.cloneElement("Key") != null);
+         assert("Test cloning with createCopy() failed!", this.creator.cloneDetachElement() != null);
+       }
+     }
+    }
 
 The difference between <emphasis>createCopy(...)</emphasis> and <emphasis>clone()</emphasis> is that first method creates a <emphasis>detached</emphasis> deep copy whereas <emphasis>clone()</emphasis> returns exact copy of the current document or element.
 
@@ -758,35 +746,35 @@ With eXtensible Stylesheet Language XML got a powerfull method of transformation
 Since JaXP 1.1 TraX is the common API for proceeding a XSL Stylesheet inside of Java. You start with a `TransformerFactory`, specify `Result` and `Source`. `Source` contains source xml file that should be transformed. `Result` contains result of the transformation. dom4j offers `org.dom4j.io.DocumentResult` and `org.dom4j.io.DocumenSource` for TrAX compatibility.
 Whereas `org.dom4j.io.DocumentResult` contains a `org.dom4j.Document` as result tree, `DocumentSource` takes dom4j `Document`s and prepares them for transformation. Both classes are build on top of TraX own SAX classes. This approach has much better performance than a DOM adaptation. The following example explains the use of XSLT with TraX and dom4j.
 
-  import javax.xml.transform.Transformer;
-  import javax.xml.transform.TransformerFactory;
-  import javax.xml.transform.stream.StreamSource;
-  
-  import org.dom4j.Document;
-  import org.dom4j.io.DocumentResult;
-  import org.dom4j.io.DocumentSource;
-  
-  public class DocumentStyler
-  {
-      private Transformer transformer;
-  
-      public DocumentStyler(Source aStyleSheet) throws Exception {
-          // create transformer
-          TransformerFactory factory = TransformerFactory.newInstance();
-          transformer = factory.newTransformer( aStyleSheet );
-      }
-  
-      public Document transform(Document aDocument, Source aStyleSheet) throws Exception {
-  
-          // perform transformation
-          DocumentSource source = new DocumentSource( aDocument );
-          DocumentResult result = new DocumentResult();
-          transformer.transform(source, result);
-  
-          // return resulting document
-          return result.getDocument();
-      }
-  }
+    import javax.xml.transform.Transformer;
+    import javax.xml.transform.TransformerFactory;
+    import javax.xml.transform.stream.StreamSource;
+    
+    import org.dom4j.Document;
+    import org.dom4j.io.DocumentResult;
+    import org.dom4j.io.DocumentSource;
+    
+    public class DocumentStyler
+    {
+        private Transformer transformer;
+    
+        public DocumentStyler(Source aStyleSheet) throws Exception {
+            // create transformer
+            TransformerFactory factory = TransformerFactory.newInstance();
+            transformer = factory.newTransformer( aStyleSheet );
+        }
+    
+        public Document transform(Document aDocument, Source aStyleSheet) throws Exception {
+    
+            // perform transformation
+            DocumentSource source = new DocumentSource( aDocument );
+            DocumentResult result = new DocumentResult();
+            transformer.transform(source, result);
+    
+            // return resulting document
+            return result.getDocument();
+        }
+    }
 
 One could use XSLT to process a XML Schema and generate an empty template xml file according the schema constraints. The code above shows how easy to do that with dom4j and its TraX support. TemplateGenerator can be shared but for this example I avoided this for simplicity. More information about TraX is provided  <ulink url="http://java.sun.com/xml/">here</ulink>.
 
@@ -818,32 +806,32 @@ The dom4j implementation is based on top of MSV. Earlier dom4j releases are buil
 on top of Sun Tranquilo (xsdlib.jar) library but later moved to MSV now, because MSV
 provides the same Tranquilo plus exciting additional features we will discuss later.
 
-  import java.util.List;
-  
-  import org.dom4j.Document;
-  import org.dom4j.DocumentHelper;
-  import org.dom4j.XPath;
-  import org.dom4j.io.SAXReader;
-  import org.dom4j.dataType.DataTypeElement;
-  
-  public class SchemaTypeDemo {
-  
-  public static void main(String[] args) {
-  
-    SAXReader reader = new SAXReader();
-    reader.setDocumentFactory( DatatypeDocumentFactory.getInstance() );
-    Document schema =  return reader.read(xmlFile)
-    XPath xpathSelector = DocumentHelper.createXPath("xsd:schema/xsd:complexType[@name='Address']/xsd:structure/xsd:element[@type]");
-    List xsdElements = xpathSelector.selectNodes(schema);
-  
-    for (int i=0; i &lt; xsdElements.size(); i++) {
-      DataElement tempXsdElement = (DatatypeElement)xsdElements.get(i);
-  
-      if (tempXsdElement.getData() instanceof Integer) {
-         tempXsdElement.setData(new Integer(23));
-       }
+    import java.util.List;
+    
+    import org.dom4j.Document;
+    import org.dom4j.DocumentHelper;
+    import org.dom4j.XPath;
+    import org.dom4j.io.SAXReader;
+    import org.dom4j.dataType.DataTypeElement;
+    
+    public class SchemaTypeDemo {
+    
+    public static void main(String[] args) {
+    
+      SAXReader reader = new SAXReader();
+      reader.setDocumentFactory( DatatypeDocumentFactory.getInstance() );
+      Document schema =  return reader.read(xmlFile)
+      XPath xpathSelector = DocumentHelper.createXPath("xsd:schema/xsd:complexType[@name='Address']/xsd:structure/xsd:element[@type]");
+      List xsdElements = xpathSelector.selectNodes(schema);
+    
+      for (int i=0; i &lt; xsdElements.size(); i++) {
+        DataElement tempXsdElement = (DatatypeElement)xsdElements.get(i);
+    
+        if (tempXsdElement.getData() instanceof Integer) {
+           tempXsdElement.setData(new Integer(23));
+         }
+      }
     }
-  }
 
 ### Alpha status
 
@@ -876,41 +864,41 @@ Xerces provides Schema support strarting from 1.4.0.
 * Parse and validate the Document.
 * Output Validation/Parsing errors.
 
-  import org.dom4j.Document;
-  import org.dom4j.Element;
-  import org.dom4j.io.OutputFormat;
-  import org.dom4j.io.SAXReader;
-  import org.dom4j.io.XMLWriter;
-  import org.dom4j.util.XMLErrorHandler;
-  
-  
-  import org.xml.sax.ErrorHandler;
-  import org.xml.sax.SAXParseException
-  
-  public class SimpleValidationDemo {
-  
-  public static void main(String[] args) {
-    SAXReader reader = new SAXReader();
-  
-    reader.setValidation(true);
-  
-    // specify the schema to use
-    reader.setProperty(
-     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation",
-     "prices.xsd"
-    );
-  
-    // add error handler which turns any errors into XML
-     XMLErrorHandler errorHandler = new XMLErrorHandler();
-     reader.setErrorHandler( errorHandler );
-  
-    // parse the document
-    Document document = reader.read(args[0]);
-  
-   // output the errors XML
-    XMLWriter writer = new XMLWriter( OutputFormat.createPrettyPrint() );
-    writer.write( errorHandler.getErrors() );
-  }
+        import org.dom4j.Document;
+        import org.dom4j.Element;
+        import org.dom4j.io.OutputFormat;
+        import org.dom4j.io.SAXReader;
+        import org.dom4j.io.XMLWriter;
+        import org.dom4j.util.XMLErrorHandler;
+        
+        
+        import org.xml.sax.ErrorHandler;
+        import org.xml.sax.SAXParseException
+        
+        public class SimpleValidationDemo {
+        
+        public static void main(String[] args) {
+          SAXReader reader = new SAXReader();
+        
+          reader.setValidation(true);
+        
+          // specify the schema to use
+          reader.setProperty(
+           "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation",
+           "prices.xsd"
+          );
+        
+          // add error handler which turns any errors into XML
+           XMLErrorHandler errorHandler = new XMLErrorHandler();
+           reader.setErrorHandler( errorHandler );
+        
+          // parse the document
+          Document document = reader.read(args[0]);
+        
+         // output the errors XML
+          XMLWriter writer = new XMLWriter( OutputFormat.createPrettyPrint() );
+          writer.write( errorHandler.getErrors() );
+        }
 
 ### Xerces and Crimson
 
@@ -941,67 +929,67 @@ a schemata and vendor neutral API for validation of XML documents. The above exp
 MSV offers a Factory that supports JARV. So you can use the JARV API on top of MSV and dom4j
 to validate a dom4j documents.
 
-  import org.iso_relax.verifier.Schema;
-  import org.iso_relax.verifier.Verifier;
-  import org.iso_relax.verifier.VerifierFactory;
-  import org.iso_relax.verifier.VerifierHandler;
-  
-  import com.sun.msv.verifier.jarv.TheFactoryImpl;
-  
-  import org.apache.log4j.Category;
-  
-  import org.dom4j.Document;
-  import org.dom4j.io.SAXWriter;
-  
-  import org.xml.sax.ErrorHandler;
-  import org.xml.sax.SAXParseException;
-  
-  public class Validator {
-  
-    private final static CATEGORY = Category.getInstance(Validator.class);
-    private String schemaURI;
-    private Document document;
-  
-    public Validator(Document document, String schemaURI) {
-      this.schemaURI = schemaURI;
-      this.document = document;
-    }
+    import org.iso_relax.verifier.Schema;
+    import org.iso_relax.verifier.Verifier;
+    import org.iso_relax.verifier.VerifierFactory;
+    import org.iso_relax.verifier.VerifierHandler;
     
-    public boolean validate() throws Exception {
+    import com.sun.msv.verifier.jarv.TheFactoryImpl;
     
-      // (1) use autodetection of schemas
-      VerifierFactory factory = new com.sun.msv.verifier.jarv.TheFactoryImpl();
-      Schema schema = factory.compileSchema( schemaURI );
+    import org.apache.log4j.Category;
+    
+    import org.dom4j.Document;
+    import org.dom4j.io.SAXWriter;
+    
+    import org.xml.sax.ErrorHandler;
+    import org.xml.sax.SAXParseException;
+    
+    public class Validator {
+    
+      private final static CATEGORY = Category.getInstance(Validator.class);
+      private String schemaURI;
+      private Document document;
+    
+      public Validator(Document document, String schemaURI) {
+        this.schemaURI = schemaURI;
+        this.document = document;
+      }
       
-      // (2) configure a Vertifier
-      Verifier verifier = schema.newVerifier();
-          verifier.setErrorHandler(
-              new ErrorHandler() {
-                  public void error(SAXParseException saxParseEx) {
-                     CATEGORY.error( "Error during validation.", saxParseEx);
-                  }
-                  
-                  public void fatalError(SAXParseException saxParseEx) {
-                     CATEGORY.fatal( "Fatal error during validation.", saxParseEx);
-                  }
-                  
-                  public void warning(SAXParseException saxParseEx) {
-                     CATEGORY.warn( saxParseEx );
-                  }
-              }
-          );    
-          
-      // (3) starting validation by resolving the dom4j document into sax     
-      VerifierHandler handler = verifier.getVerifierHandler();
-      SAXWriter writer = new SAXWriter( handler );
-      writer.write( document );   
+      public boolean validate() throws Exception {
       
-      return handler.isValid();
+        // (1) use autodetection of schemas
+        VerifierFactory factory = new com.sun.msv.verifier.jarv.TheFactoryImpl();
+        Schema schema = factory.compileSchema( schemaURI );
+        
+        // (2) configure a Vertifier
+        Verifier verifier = schema.newVerifier();
+            verifier.setErrorHandler(
+                new ErrorHandler() {
+                    public void error(SAXParseException saxParseEx) {
+                       CATEGORY.error( "Error during validation.", saxParseEx);
+                    }
+                    
+                    public void fatalError(SAXParseException saxParseEx) {
+                       CATEGORY.fatal( "Fatal error during validation.", saxParseEx);
+                    }
+                    
+                    public void warning(SAXParseException saxParseEx) {
+                       CATEGORY.warn( saxParseEx );
+                    }
+                }
+            );    
+            
+        // (3) starting validation by resolving the dom4j document into sax     
+        VerifierHandler handler = verifier.getVerifierHandler();
+        SAXWriter writer = new SAXWriter( handler );
+        writer.write( document );   
+        
+        return handler.isValid();
+      }
+      
+      }
+      
     }
-    
-    }
-    
-  }
 
 The whole work in the above example is done in <methodname>validate()</methodname> method.
 Foremost the we create a <emphasis>Factory</emphasis> instance and use it to create a JAVR 
@@ -1040,204 +1028,198 @@ This section will demonstrate the usage of dom4j's rule API by example.
 Consider we have the following XML document, but that we want to transform
 into another XML document containing less information.  
 
-  <![CDATA[
-    <?xml version="1.0" encoding="UTF-8" ?>
-    <Songs>
-     <song>
-       <mp3 kbs="128" size="6128">
-         <id3>
-          <title>Simon
+    <![CDATA[
+      <?xml version="1.0" encoding="UTF-8" ?>
+      <Songs>
+       <song>
+         <mp3 kbs="128" size="6128">
+           <id3>
+            <title>Simon
 
-          <artist>Lifehouse</artist>
-          <album>No Name Face</album>
-          <year>2000</year>
-          <genre>Alternative Rock</genre>
-          <track>6</track>     
-         </id3>
-       </mp3>
-      </song>
-      <song>
-       <mp3 kbs="128" size="6359">
-         <id3>
-          <title>Hands Clean
+            <artist>Lifehouse</artist>
+            <album>No Name Face</album>
+            <year>2000</year>
+            <genre>Alternative Rock</genre>
+            <track>6</track>     
+           </id3>
+         </mp3>
+        </song>
+        <song>
+         <mp3 kbs="128" size="6359">
+           <id3>
+            <title>Hands Clean
 
-          <artist>Alanis Morrisette</artist>
-          <album>Under Rug Swept</album>
-          <year>2002</year>
-          <genre>Alternative Rock</genre>
-          <track>3</track>
-         </id3>
-       </mp3>
-      </song>
-      <song>
-       <mp3 kbs="256" size="6460">
-         <id3>
-          <title>Alive
+            <artist>Alanis Morrisette</artist>
+            <album>Under Rug Swept</album>
+            <year>2002</year>
+            <genre>Alternative Rock</genre>
+            <track>3</track>
+           </id3>
+         </mp3>
+        </song>
+        <song>
+         <mp3 kbs="256" size="6460">
+           <id3>
+            <title>Alive
 
-          <artist>Payable On Deatch</artist>
-          <album>Satellit</album>
-          <year>2002</year>
-          <genre>Metal</genre>
-          <track/>
-         </id3>
-       </mp3>
-       <mp3 kbs="256" size="4203">
-         <id3>
-          <title>Crawling In The Dark
+            <artist>Payable On Deatch</artist>
+            <album>Satellit</album>
+            <year>2002</year>
+            <genre>Metal</genre>
+            <track/>
+           </id3>
+         </mp3>
+         <mp3 kbs="256" size="4203">
+           <id3>
+            <title>Crawling In The Dark
 
-          <artist>Hoobastank</artist>
-          <album>Hoobastank (Selftitled)</album>
-          <year>2002</year>
-          <genre>Alternative Rock</genre>
-          <track/>
-         </id3>
-       </mp3>
-     </song>
-    </Songs>
-  ]]>
+            <artist>Hoobastank</artist>
+            <album>Hoobastank (Selftitled)</album>
+            <year>2002</year>
+            <genre>Alternative Rock</genre>
+            <track/>
+           </id3>
+         </mp3>
+       </song>
+      </Songs>
+    ]]>
 
 A common method to transform one XML document into another is XSLT. It's quite
 powerful but it is very different from Java and uses paradigms different from OO.
 Such style sheet may look like
 this. 
 
-  <xsl:stylesheet version="1.0"
-    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"    
-    xmlns:fo="http://www.w3.org/1999/XSL/Format"
-  >    
-  <xsl:output method="xml" indent="yes"/>
-  
-  <xsl:template match="/">
-    <Song-Titles>
-      <xsl:apply-templates/>
-    </Song-Tiltes>
-  </xsl:template>
-  
-  <xsl:template match="/Songs/song/mp3">     
-    <Song>
-      <xsl:apply-template/>
-    </Song>
-  </xsl:template>
-  
-  <xsl:template match="/Songs/song/mp3/title">
-    <xsl:text> <xsl:value-of select="."/> </xsl:text>
-  </xsl:template> 
-  
-  </xsl:stylesheet> 
+    <xsl:stylesheet version="1.0"
+      xmlns:xsl="http://www.w3.org/1999/XSL/Transform"    
+      xmlns:fo="http://www.w3.org/1999/XSL/Format"
+    >    
+    <xsl:output method="xml" indent="yes"/>
+    
+    <xsl:template match="/">
+      <Song-Titles>
+        <xsl:apply-templates/>
+      </Song-Tiltes>
+    </xsl:template>
+    
+    <xsl:template match="/Songs/song/mp3">     
+      <Song>
+        <xsl:apply-template/>
+      </Song>
+    </xsl:template>
+    
+    <xsl:template match="/Songs/song/mp3/title">
+      <xsl:text> <xsl:value-of select="."/> </xsl:text>
+    </xsl:template> 
+    
+    </xsl:stylesheet> 
 
 This stylesheet filters all song titles and creates a xml wrapper for it.
 After applying the stylesheet with XSLT processor you will
 get the following xml document.
 
-  <?xml version="1.0" encoding="UTF-8" ?>
-  <Song-Titles>
-    <song>Simon</song>
-    <song>Hands Clean</song>
-    <song>Alive</song>
-    <song>Crawling in the Dark</song>
-  </Song-Titles>
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <Song-Titles>
+      <song>Simon</song>
+      <song>Hands Clean</song>
+      <song>Alive</song>
+      <song>Crawling in the Dark</song>
+    </Song-Titles>
 
 Okay. Now it's time to present a possible solution using dom4j's rule API. As you
 will see this API is very compact. The Classes you have to write are neither complex nor
 extremely hard to understand. We want to get the same result as your former stylesheet.
 
-   <areaspec>
-     <areaset id="example.rule.step1" coord="">
-       <area id="example.rule.root" coords='32'/>
-       <area id="example.rule.doc" coords='33'/>
-     </areaset>
-     <areaset id="example.rule.step2">
-       <area id="example.rule.rule1" coords="35"/>
-       <area id="example.rule.rule2" coords="39"/>
-     </areaset>
-     <areaset id="example.rule.step3">
-       <area id="example.rule.pattern1" coords="36"/>
-       <area id="example.rule.action1" coords="37"/>
-       <area id="example.rule.pattern2" coords="40"/>
-       <area id="example.rule.action2" coords="41"/>
-     </areaset>
-     <areaset id="example.rule.step4">
-       <area id="example.rule.actionclass1" coords="55"/>
-       <area id="example.rule.actionclass2" coords="64"/>
-     </areaset>
-     <area id="example.rule.step5" coords="43"/>
-     <area id="example.rule.step6" coords="47"/>
-   </areaspec> 
+     <areaspec>
+       <areaset id="example.rule.step1" coord="">
+         <area id="example.rule.root" coords='32'/>
+         <area id="example.rule.doc" coords='33'/>
+       </areaset>
+       <areaset id="example.rule.step2">
+         <area id="example.rule.rule1" coords="35"/>
+         <area id="example.rule.rule2" coords="39"/>
+       </areaset>
+       <areaset id="example.rule.step3">
+         <area id="example.rule.pattern1" coords="36"/>
+         <area id="example.rule.action1" coords="37"/>
+         <area id="example.rule.pattern2" coords="40"/>
+         <area id="example.rule.action2" coords="41"/>
+       </areaset>
+       <areaset id="example.rule.step4">
+         <area id="example.rule.actionclass1" coords="55"/>
+         <area id="example.rule.actionclass2" coords="64"/>
+       </areaset>
+       <area id="example.rule.step5" coords="43"/>
+       <area id="example.rule.step6" coords="47"/>
+     </areaspec> 
 
-  import java.io.File;
+    import java.io.File;
 
-  import org.dom4j.DocumentHelper;
-  import org.dom4j.Document;
-  import org.dom4j.DocumentException;
-  import org.dom4j.Element;
-  import org.dom4j.Node;
+    import org.dom4j.DocumentHelper;
+    import org.dom4j.Document;
+    import org.dom4j.DocumentException;
+    import org.dom4j.Element;
+    import org.dom4j.Node;
 
-  import org.dom4j.io.SAXReader;
-  import org.dom4j.io.XMLWriter;
-  import org.dom4j.io.OutputFormat;
+    import org.dom4j.io.SAXReader;
+    import org.dom4j.io.XMLWriter;
+    import org.dom4j.io.OutputFormat;
 
-  import org.dom4j.rule.Action;
-  import org.dom4j.rule.Pattern;
-  import org.dom4j.rule.Stylesheet;
-  import org.dom4j.rule.Rule;
+    import org.dom4j.rule.Action;
+    import org.dom4j.rule.Pattern;
+    import org.dom4j.rule.Stylesheet;
+    import org.dom4j.rule.Rule;
 
-  public class SongFilter {
-    
-    private Document resultDoc;
-    private Element songElement;
-    private Element currentSongElement;
-    private Stylesheet style;
-    
-
-    public SongFilter() {
-        this.songElement = DocumentHelper.createElement( "song" );
-    }
-
-    
-    public Document filtering(org.dom4j.Document doc) throws Exception {
-        Element resultRoot = DocumentHelper.createElement( "Song-Titles" );
-        this.resultDoc = DocumentHelper.createDocument( resultRoot );               
-        
-        Rule songElementRule = new Rule();
-        songElementRule.setPattern( DocumentHelper.createPattern( "/Songs/song/mp3/id3" ) );
-        songElementRule.setAction( new SongElementBuilder() );
-        
-        Rule titleTextNodeFilter = new Rule();
-        titleTextNodeFilter.setPattern( DocumentHelper.createPattern( "/Songs/song/mp3/id3/title" ) );
-        titleTextNodeFilter.setAction( new NodeTextFilter() );
-        
-        this.style = new Stylesheet();
-        this.style.addRule( songElementRule );
-        this.style.addRule( titleTextNodeFilter );
-        
-        style.run( doc );
-        
-        return this.resultDoc;
-    }
-    
-    
-    
-    
-    private class SongElementBuilder implements Action {
-        public void run(Node node) throws Exception {
-           currentSongElement = songElement.createCopy();
-           resultDoc.getRootElement().add ( currentSongElement );
-           
-           style.applyTemplates(node);
-        }
-    }
-    
-    private class NodeTextFilter implements Action {       
-        public void run(Node node) throws Exception {
-          if ( currentSongElement != null )
-          {
-            currentSongElement.setText( node.getText() );
-          }
-        }        
-    }
-        
+    public class SongFilter {
       
-}
+      private Document resultDoc;
+      private Element songElement;
+      private Element currentSongElement;
+      private Stylesheet style;
+      
+
+      public SongFilter() {
+          this.songElement = DocumentHelper.createElement( "song" );
+      }
+      
+      public Document filtering(org.dom4j.Document doc) throws Exception {
+          Element resultRoot = DocumentHelper.createElement( "Song-Titles" );
+          this.resultDoc = DocumentHelper.createDocument( resultRoot );               
+          
+          Rule songElementRule = new Rule();
+          songElementRule.setPattern( DocumentHelper.createPattern( "/Songs/song/mp3/id3" ) );
+          songElementRule.setAction( new SongElementBuilder() );
+          
+          Rule titleTextNodeFilter = new Rule();
+          titleTextNodeFilter.setPattern( DocumentHelper.createPattern( "/Songs/song/mp3/id3/title" ) );
+          titleTextNodeFilter.setAction( new NodeTextFilter() );
+          
+          this.style = new Stylesheet();
+          this.style.addRule( songElementRule );
+          this.style.addRule( titleTextNodeFilter );
+          
+          style.run( doc );
+          
+          return this.resultDoc;
+      }
+      
+      private class SongElementBuilder implements Action {
+          public void run(Node node) throws Exception {
+             currentSongElement = songElement.createCopy();
+             resultDoc.getRootElement().add ( currentSongElement );
+             
+             style.applyTemplates(node);
+          }
+      }
+      
+      private class NodeTextFilter implements Action {       
+          public void run(Node node) throws Exception {
+            if ( currentSongElement != null )
+            {
+              currentSongElement.setText( node.getText() );
+            }
+          }        
+      }              
+    }
 
 (1) Define the root element or another container element for the filtered out information.
  
