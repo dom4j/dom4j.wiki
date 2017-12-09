@@ -134,6 +134,7 @@ In dom4j/test/src/org/dom4j/AbstractTestCase.java is-a JUnit TestCase and is an 
 dom4j provides an event based model for processing XML documents. Using this event based model allows developers to prune the XML tree when parts of the document have been successfully processed avoiding having to keep the entire document in memory.
       
 For example, imagine you need to process a very large XML file that is  generated externally by some database process and looks something like  the following (where N is a very large number).
+
 	<![CDATA[<ROWSET>
 		<ROW id="1">
 			…
@@ -152,6 +153,7 @@ We can process each &lt;ROW&gt; at a time, there is no  need to keep all of them
 The onStart and onEnd methods are passed an instance of an ElementPath, which can be used to retrieve the current Element for the given path. If the handler wishes to "prune" the tree being built in order to  save memory use, it can simply call the detach() method of the current Element being processed in the handlers onEnd() method.
 
 So to process each &lt;ROW&gt; individually we can do the following.
+
 	// enable pruning mode to call me back as each ROW is complete
 	SAXReader reader = new SAXReader();
 	reader.addHandler( "/ROWSET/ROW", 
