@@ -135,7 +135,7 @@ dom4j provides an event based model for processing XML documents. Using this eve
       
 For example, imagine you need to process a very large XML file that is  generated externally by some database process and looks something like  the following (where N is a very large number).
 
-	<![CDATA[<ROWSET>
+	<ROWSET>
 		<ROW id="1">
 			…
 		</ROW>
@@ -146,7 +146,7 @@ For example, imagine you need to process a very large XML file that is  generate
 		<ROW id="N">
 			…
 		</ROW>
-	</ROWSET>]]>     
+	</ROWSET>
 
 We can process each &lt;ROW&gt; at a time, there is no  need to keep all of them in memory at once. dom4j provides a <i>Event Based Mode</i> for this purpose.  We can register an event handler for one or more path expressions. These handlers will then be called on the start and end of each path registered against a particular handler.  When the start tag of a  path is found, the onStart method of the handler registered to the  path is called.  When the end tag of a path if found, the onEnd method  of the handler registered to that path is called.
 
