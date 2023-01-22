@@ -1,7 +1,10 @@
+Set `JAVA_HOME` envorinment variable to Java 1.8 JDK.
 ```
-gradlew -Pversion=x.y.z clean sign publish
+gradlew clean
+gradlew -Pversion=x.y.z publish
 ```
 ## Tasks
+* Go to https://oss.sonatype.org/#stagingRepositories
 * Delete `maven-metadata.xml.sha256` before closing stagging repo.
 * Delete `maven-metadata.xml.sha512` before closing stagging repo.
 * Leave `maven-metadata.xml.md5` before closing stagging repo.
